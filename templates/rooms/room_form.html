@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Roommate{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container"><div class="form-page">
+  <a class="back-link" href="{% url 'accounts:dashboard' %}"><i class="bi bi-arrow-left"></i> Back to dashboard</a>
+  <div class="form-page-heading"><span class="eyebrow">YOUR SPACE, YOUR DETAILS</span><h1>{{ title }}<span>.</span></h1><p>Share the details students need to know about your current room.</p></div>
+  <div class="panel-card"><form method="post" novalidate>{% csrf_token %}{% include "includes/form_fields.html" with form=form %}<button class="btn btn-primary mt-2" type="submit">Save room details <i class="bi bi-arrow-right ms-2"></i></button></form></div>
+</div></div></section>
+{% endblock %}

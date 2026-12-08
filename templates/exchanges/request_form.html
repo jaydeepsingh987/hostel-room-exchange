@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Request exchange — Roommate{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container"><div class="form-page">
+  <a class="back-link" href="{% url 'rooms:detail' target.pk %}"><i class="bi bi-arrow-left"></i> Back to room</a>
+  <div class="form-page-heading"><span class="eyebrow">START A CONVERSATION</span><h1>Request an <span>exchange.</span></h1><p>Let the other student know why you think this could be a good fit.</p></div>
+  <div class="exchange-preview"><div><span class="mini-label">YOUR ROOM</span><strong>{{ offered.hostel_name }} · {{ offered.block }} · {{ offered.room_number }}</strong></div><i class="bi bi-arrow-left-right"></i><div><span class="mini-label">ROOM YOU LIKE</span><strong>{{ target.hostel_name }} · {{ target.block }} · {{ target.room_number }}</strong></div></div>
+  <div class="panel-card"><form method="post" novalidate>{% csrf_token %}{% include "includes/form_fields.html" with form=form %}<button class="btn btn-primary mt-2" type="submit">Send exchange request <i class="bi bi-send ms-2"></i></button></form></div>
+</div></div></section>
+{% endblock %}

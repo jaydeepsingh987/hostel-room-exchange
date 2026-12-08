@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Exchange requests — Roommate{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container">
+  <div class="page-heading"><span class="eyebrow">KEEP EVERY CONVERSATION IN ONE PLACE</span><h1>Your exchange <span>requests.</span></h1><p>Review incoming requests and keep track of the ones you’ve sent.</p></div>
+  <div class="request-summary">
+    <div><span class="request-status status-pending">Pending</span><strong>{{ status_counts.pending }}</strong></div>
+    <div><span class="request-status status-accepted">Accepted</span><strong>{{ status_counts.accepted }}</strong></div>
+    <div><span class="request-status status-rejected">Rejected</span><strong>{{ status_counts.rejected }}</strong></div>
+    <div><span class="request-status status-cancelled">Cancelled</span><strong>{{ status_counts.cancelled }}</strong></div>
+  </div>
+  <div class="requests-section"><div class="panel-heading"><div><span class="eyebrow">YOUR INBOX</span><h3>Requests received <span class="count-pill">{{ received|length }}</span></h3></div></div>
+    {% for exchange in received %}<article class="request-card"><div class="request-person"><span class="profile-avatar small-avatar">{{ exchange.offered_room.owner.first_name|default:exchange.offered_room.owner.username|first|upper }}</span><div><strong>{{ exchange.offered_room.owner.get_full_name|default:exchange.offered_room.owner.username }}</strong><small>{{ exchange.created_at|date:"M j, Y · P" }}</small></div></div><div class="request-match"><span>{{ exchange.offered_room.hostel_name }} · {{ exchange.offered_room.room_number }}</span><i class="bi bi-arrow-left-right"></i><span>{{ exchange.target_room.hostel_name }} · {{ exchange.target_room.room_number }}</span></div>{% if exchange.message %}<p class="request-message">“{{ exchange.message }}”</p>{% endif %}<div class="request-actions"><span class="request-status status-{{ exchange.status }}">{{ exchange.get_status_display }}</span>{% if exchange.status == "pending" %}<form method="post" action="{% url 'exchanges:update' exchange.pk 'accept' %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">Accept</button></form><form method="post" action="{% url 'exchanges:update' exchange.pk 'reject' %}">{% csrf_token %}<button class="btn btn-outline-danger btn-sm" type="submit">Decline</button></form>{% endif %}</div></article>
+    {% empty %}<div class="panel-empty"><div class="empty-icon"><i class="bi bi-inbox"></i></div><h4>Your inbox is clear</h4><p>When someone requests your room, their request will show up here.</p></div>{% endfor %}
+  </div>
+  <div class="requests-section mt-5"><div class="panel-heading"><div><span class="eyebrow">OUTGOING</span><h3>Requests sent <span class="count-pill">{{ sent|length }}</span></h3></div></div>
+    {% for exchange in sent %}<article class="request-card"><div class="request-person"><span class="profile-avatar small-avatar">{{ exchange.target_room.owner.first_name|default:exchange.target_room.owner.username|first|upper }}</span><div><strong>{{ exchange.target_room.owner.get_full_name|default:exchange.target_room.owner.username }}</strong><small>{{ exchange.created_at|date:"M j, Y · P" }}</small></div></div><div class="request-match"><span>{{ exchange.offered_room.hostel_name }} · {{ exchange.offered_room.room_number }}</span><i class="bi bi-arrow-left-right"></i><span>{{ exchange.target_room.hostel_name }} · {{ exchange.target_room.room_number }}</span></div>{% if exchange.message %}<p class="request-message">“{{ exchange.message }}”</p>{% endif %}<div class="request-actions"><span class="request-status status-{{ exchange.status }}">{{ exchange.get_status_display }}</span>{% if exchange.status == "pending" %}<form method="post" action="{% url 'exchanges:update' exchange.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-outline-navy btn-sm" type="submit">Cancel request</button></form>{% endif %}</div></article>
+    {% empty %}<div class="panel-empty"><div class="empty-icon"><i class="bi bi-send"></i></div><h4>No requests sent</h4><p>Found a room you like? Send an exchange request to get things started.</p><a class="btn btn-outline-navy" href="{% url 'rooms:browse' %}">Browse rooms</a></div>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

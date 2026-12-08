@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ room.hostel_name }} {{ room.room_number }} — Roommate{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container"><div class="detail-wrap">
+  <a class="back-link" href="{% url 'rooms:browse' %}"><i class="bi bi-arrow-left"></i> All rooms</a>
+  <div class="detail-hero illustration-1"><span class="listing-available"><i class="bi bi-circle-fill"></i> {% if room.is_available %}Available{% else %}In an accepted exchange{% endif %}</span><i class="bi bi-door-open detail-door"></i></div>
+  <div class="row g-4 mt-1"><div class="col-lg-8"><div class="panel-card detail-information"><span class="eyebrow">{{ room.hostel_name }} · BLOCK {{ room.block }}</span><h1>Room {{ room.room_number }} <span>could be yours.</span></h1><p class="detail-description">{{ room.description|default:"This student is open to finding the right exchange. Send a request to start a conversation." }}</p>
+    <div class="room-facts"><div><i class="bi bi-layers"></i><span>Floor</span><strong>{{ room.floor }}</strong></div><div><i class="bi bi-door-closed"></i><span>Room type</span><strong>{{ room.get_room_type_display }}</strong></div><div><i class="bi bi-people"></i><span>Capacity</span><strong>{{ room.capacity }} people</strong></div></div>
+    <div class="preference-box"><i class="bi bi-stars"></i><div><span class="mini-label">LOOKING FOR</span><p>{{ room.preferred_location|default:"Open to suitable exchanges across campus." }}</p></div></div>
+  </div><div class="col-lg-4"><aside class="panel-card owner-card"><span class="eyebrow">LISTED BY</span><div class="profile-avatar">{{ room.owner.first_name|default:room.owner.username|first|upper }}</div><h3>{{ room.owner.first_name|default:room.owner.username }}</h3><p>Campus community member</p><div class="private-note"><i class="bi bi-shield-lock"></i> Contact details aren't shown on public listings. Follow your campus process after an accepted exchange.</div>
+    {% if user.is_authenticated and user == room.owner %}<a class="btn btn-outline-navy w-100" href="{% url 'rooms:edit' room.pk %}">Edit my room</a>
+    {% elif can_request and room.is_available %}{% if has_pending %}<button class="btn btn-secondary w-100" disabled>Request already sent</button>{% else %}<a class="btn btn-primary w-100" href="{% url 'exchanges:send' room.pk %}">Request an exchange <i class="bi bi-arrow-left-right ms-1"></i></a>{% endif %}
+    {% elif not user.is_authenticated %}<a class="btn btn-primary w-100" href="{% url 'accounts:login' %}?next={% url 'rooms:detail' room.pk %}">Log in to request</a>
+    {% elif not can_request %}<a class="btn btn-outline-navy w-100" href="{% url 'rooms:create' %}">List your room to request</a>{% else %}<button class="btn btn-secondary w-100" disabled>Not available</button>{% endif %}
+  </aside></div></div>
+</div></div></section>
+{% endblock %}

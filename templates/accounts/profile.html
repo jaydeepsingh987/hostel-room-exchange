@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My profile — Roommate{% endblock %}
+{% block content %}
+<section class="app-page"><div class="container"><div class="form-page">
+  <a class="back-link" href="{% url 'accounts:dashboard' %}"><i class="bi bi-arrow-left"></i> Back to dashboard</a>
+  <div class="form-page-heading"><span class="eyebrow">YOUR ACCOUNT</span><h1>Profile <span>details.</span></h1><p>Keep your contact details up to date. Your university ID can't be changed here.</p></div>
+  <div class="panel-card"><form method="post" novalidate>{% csrf_token %}{% include "includes/form_fields.html" with form=form %}<div class="disabled-field"><label class="form-label">University ID</label><div>{{ user.student_profile.university_id }}</div></div><button class="btn btn-primary mt-3" type="submit">Save changes <i class="bi bi-check2 ms-2"></i></button></form></div>
+</div></div></section>
+{% endblock %}

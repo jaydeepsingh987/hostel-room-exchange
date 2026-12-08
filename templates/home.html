@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Roommate — Find your place on campus{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> MADE FOR CAMPUS LIFE</span>
+        <h1>Your next room<br>is <span>closer than</span><br>you think.</h1>
+        <p class="hero-lead">Find a room that fits your routine. Connect with fellow students and make your hostel move simple, clear, and stress-free.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-primary btn-lg" href="{% url 'rooms:browse' %}">Explore rooms <i class="bi bi-arrow-right ms-2"></i></a>
+          {% if user.is_authenticated %}<a class="btn btn-outline-navy btn-lg" href="{% url 'rooms:create' %}">List my room</a>{% else %}<a class="btn btn-outline-navy btn-lg" href="{% url 'accounts:register' %}">Create an account</a>{% endif %}
+        </div>
+        <div class="hero-social-proof"><div class="avatar-stack"><span>A</span><span>R</span><span>S</span><span><i class="bi bi-plus"></i></span></div><span>Room to find your people.</span></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-art">
+          <div class="art-sun"></div><div class="art-window"><div class="window-cross"></div></div>
+          <div class="art-plant"><i class="bi bi-flower1"></i></div>
+          <div class="art-room-card">
+            <div class="room-photo"><div class="photo-window"></div><div class="photo-bed"></div><div class="photo-plant">✿</div><span class="photo-tag"><i class="bi bi-check-circle-fill"></i> Available now</span></div>
+            <div class="room-card-info"><div><span class="mini-label">CAMPUS LIFE · ROOM EXCHANGE</span><h5>Find your next room on campus</h5><p><i class="bi bi-geo-alt"></i> The right place &nbsp;·&nbsp; Your next chapter</p></div><a class="round-arrow" href="{% url 'rooms:browse' %}" aria-label="Browse rooms"><i class="bi bi-arrow-up-right"></i></a></div>
+          </div>
+          <div class="floating-note"><span class="note-icon"><i class="bi bi-stars"></i></span><div><strong>A match made easy</strong><small>Student-to-student, always</small></div></div>
+          <span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom-line"><div class="container"><span><i class="bi bi-shield-check"></i> Student community</span><span><i class="bi bi-chat-heart"></i> Direct connections</span><span><i class="bi bi-arrow-left-right"></i> Easy exchanges</span></div></div>
+</section>
+<section class="section-pad" id="how-it-works">
+  <div class="container">
+    <div class="section-heading text-center"><span class="eyebrow">A LITTLE LESS HASSLE</span><h2>Make your move in <span>three steps.</span></h2><p>No endless group chats. Just the right rooms and the right people.</p></div>
+    <div class="row g-4 steps-row">
+      <div class="col-md-4"><div class="step-card"><span class="step-number">01</span><div class="step-icon"><i class="bi bi-person-vcard"></i></div><h4>Create your profile</h4><p>Sign up with your student details. Your campus community stays just that — a community.</p></div></div>
+      <div class="col-md-4"><div class="step-card"><span class="step-number">02</span><div class="step-icon"><i class="bi bi-search-heart"></i></div><h4>Find your fit</h4><p>Browse real rooms by hostel, block, floor, or room type. See what students are looking for.</p></div></div>
+      <div class="col-md-4"><div class="step-card"><span class="step-number">03</span><div class="step-icon"><i class="bi bi-arrow-left-right"></i></div><h4>Request an exchange</h4><p>Send a thoughtful request, chat directly, and let both students decide when it feels right.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="benefits-section">
+  <div class="container"><div class="row align-items-center g-5">
+    <div class="col-lg-6"><div class="benefit-art"><div class="benefit-block block-back"></div><div class="benefit-block block-front"><i class="bi bi-house-heart"></i><span>room to feel at home</span></div><div class="benefit-bubble"><i class="bi bi-heart-fill"></i> Made for students</div></div></div>
+    <div class="col-lg-6 benefit-copy"><span class="eyebrow">WHY ROOMMATE</span><h2>Moving rooms<br>shouldn't feel like<br>a <span>full-time job.</span></h2><div class="benefit-line"><i class="bi bi-patch-check"></i><div><h5>Built around students</h5><p>Room details and preferences shared by people who live there.</p></div></div><div class="benefit-line"><i class="bi bi-chat-square-dots"></i><div><h5>Clear from the start</h5><p>Know what each student wants before you send your request.</p></div></div>    <div class="benefit-line"><i class="bi bi-lock"></i><div><h5>Your details, your control</h5><p>Your contact information isn't shown on public room listings.</p></div></div></div>
+  </div></div>
+</section>
+<section class="section-pad featured-section">
+  <div class="container"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4"><div class="section-heading mb-0"><span class="eyebrow">A FEW GOOD PLACES</span><h2>Rooms worth a <span>closer look.</span></h2></div><a href="{% url 'rooms:browse' %}" class="text-link">Explore all rooms <i class="bi bi-arrow-right"></i></a></div>
+    <div class="row g-4">
+      {% for room in featured_rooms %}
+      <div class="col-md-4"><article class="listing-card"><div class="listing-illustration illustration-{{ forloop.counter }}"><span class="listing-available"><i class="bi bi-circle-fill"></i> Available</span><i class="bi bi-door-open listing-door"></i><span class="room-art-number">{{ room.room_number }}</span></div><div class="listing-content"><span class="mini-label">{{ room.hostel_name }} · BLOCK {{ room.block }}</span><h4>{{ room.room_type|title }} room, floor {{ room.floor }}</h4><p>{{ room.preferred_location|default:"Open to the right exchange" }}</p><div class="listing-footer"><span><i class="bi bi-person"></i> {{ room.owner.first_name|default:room.owner.username }}</span><a href="{% url 'rooms:detail' room.pk %}" aria-label="View room"><i class="bi bi-arrow-up-right"></i></a></div></div></article></div>
+      {% empty %}
+      <div class="col-12"><div class="empty-featured"><div class="empty-icon"><i class="bi bi-house-add"></i></div><h4>Be one of the first to list.</h4><p>Great rooms start with a student taking the first step.</p><a class="btn btn-outline-navy" href="{% if user.is_authenticated %}{% url 'rooms:create' %}{% else %}{% url 'accounts:register' %}{% endif %}">List your room</a></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="cta-strip"><div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4"><div><span class="eyebrow text-white-50">YOUR NEXT CHAPTER STARTS HERE</span><h2>Find the room that feels right.</h2><p>Join your campus community and make the move on your terms.</p></div><a class="btn btn-light btn-lg" href="{% if user.is_authenticated %}{% url 'rooms:browse' %}{% else %}{% url 'accounts:register' %}{% endif %}">Get started <i class="bi bi-arrow-up-right ms-2"></i></a></div></section>
+{% endblock %}
